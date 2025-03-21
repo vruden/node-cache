@@ -12,7 +12,7 @@ export declare class RedisCache extends AsyncBaseCache {
     isSharedDatabase: boolean;
     get client(): any;
     constructor(options?: IOptions);
-    runCommand(command: any, ...args: any[]): Promise<any>;
+    runCommand(command: string, ...args: any[]): Promise<any>;
     /**
      * @inheritDoc
      */

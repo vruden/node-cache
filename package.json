@@ -1,44 +1,50 @@
 {
-  "name": "cache-list",
+  "name": "@passportship/cache-list",
   "description": "Cache list",
-  "version": "0.1.9",
+  "version": "1.4.0",
+  "engines": {
+    "node": ">=20.6.0",
+    "npm": ">=9.8.0"
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/vruden/node-cache.git"
+    "url": "git+https://github.com/passportship/node-cache.git"
   },
-  "bugs": {
-    "url": "https://github.com/vruden/node-cache/issues"
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com/"
   },
-  "homepage": "https://github.com/vruden/node-cache",
-  "author": {
-    "name": "Vladimir Rudenko",
-    "email": "ruden.v.a@gmail.com"
-  },
-  "license": "MIT",
+  "files": [
+    "lib/**/*"
+  ],
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
-  "engines": {
-    "node": ">=14.15.0",
-    "npm": ">=6.11.3"
-  },
   "scripts": {
-    "prepublish": "npm run build",
-    "build": "npm run clean && npm run build-ts && npm run tslint",
-    "clean": "rm -rf lib",
+    "build": "npm run clean && npm run build-ts",
     "build-ts": "tsc",
-    "watch-ts": "tsc -w",
-    "tslint": "tslint -c tslint.json -p tsconfig.json",
+    "clean": "rm -rf lib",
+    "dev": "npm run clean && tsc -w",
+    "feature-hotfix": "bin/feature-to-hotfix.sh",
+    "lint": "node ./node_modules/eslint/bin/eslint.js ./",
+    "lint-fix": "npm run lint -- --fix",
+    "prepare": "husky",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run build",
+    "release": "export GIT_MERGE_AUTOEDIT=no && npm --no-git-tag-version version patch && RELEASE_VERSION=$(node -p -e \"require('./package.json').version\") && git checkout package.json package-lock.json && git flow release start v$RELEASE_VERSION && npm version patch --message \"bump server version to %s\" && git flow release finish -n v$RELEASE_VERSION && unset GIT_MERGE_AUTOEDIT",
+    "start": "npm run dev",
     "test": "mocha test"
   },
   "dependencies": {
     "lodash": "^4.17.4",
-    "redis": "^3.0.2"
+    "redis": "^3.1.2"
   },
   "devDependencies": {
+    "@passportship/eslint-config-passport-rules": "^2.1.0",
     "@types/lodash": "^4.14.77",
-    "@types/node": "^8.0.29",
-    "@types/redis": "^2.8.18",
-    "typescript": "^4.1.3"
+    "@types/node": "20.6.0",
+    "@types/redis": "^2.8.32",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.4.3",
+    "typescript": "^5.7.2"
   },
   "keywords": [
     "node",
